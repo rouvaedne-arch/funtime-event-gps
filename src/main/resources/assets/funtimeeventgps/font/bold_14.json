@@ -1,0 +1,33 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "funtimeeventgps:font/bold_14.png",
+      "height": 18,
+      "ascent": 13,
+      "chars": [
+        " !\"#$%&'()*+,-./",
+        "0123456789:;<=>?",
+        "@ABCDEFGHIJKLMNO",
+        "PQRSTUVWXYZ[\\]^_",
+        "`abcdefghijklmno",
+        "pqrstuvwxyz{|}~•",
+        "АБВГДЕЁЖЗИЙКЛМНО",
+        "ПРСТУФХЦЧШЩЪЫЬЭЮ",
+        "Яабвгдеёжзийклмн",
+        "опрстуфхцчшщъыьэ",
+        "юя◀▶▲▼—«»№…°±×÷·"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

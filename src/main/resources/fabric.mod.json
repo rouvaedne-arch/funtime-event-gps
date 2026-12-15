@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "funtimeeventgps",
+  "version": "${version}",
+  "name": "FunTime Event GPS",
+  "description": "Серо-белый GPS-трекер ивентов FunTime (Маяк убийца, Аирдроп, Метеоритный дождь, Вулкан, Мистический сундук, Гейзер) с 3D-метками и меню на Right Shift.",
+  "authors": [
+    "rouvaedne",
+    "Gemini"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.rouvaedne.eventgps.FunTimeEventGpsMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "icon": "assets/funtimeeventgps/icon.png"
+}
