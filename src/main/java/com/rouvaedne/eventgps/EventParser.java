@@ -76,6 +76,9 @@ final class EventParser {
         String clean = raw.replaceAll("§[0-9a-fk-orx]", "").trim();
         if (clean.isEmpty()) return;
 
+        // Ignore our own "[GPS] ..." messages, otherwise they are parsed again forever
+        if (clean.startsWith("[GPS]")) return;
+
         // Ignore obvious player chat lines
         if (clean.startsWith("<") || clean.startsWith("Ⓖ") || clean.startsWith("Ⓛ")) return;
 
