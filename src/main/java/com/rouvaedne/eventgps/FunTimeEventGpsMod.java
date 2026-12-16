@@ -34,8 +34,11 @@ public class FunTimeEventGpsMod implements ClientModInitializer {
                 "key.funtimeeventgps.quick_add", InputConstants.Type.KEYBOARD,
                 InputConstants.UNKNOWN.getValue(), category));
 
-        ClientReceiveMessageEvents.GAME.register((message, overlay) ->
-                EventParser.onChatMessage(message.getString()));
+        ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
+            if (!overlay) {
+                EventParser.onChatMessage(message.getString());
+            }
+        });
         ClientReceiveMessageEvents.CHAT.register((message, signed, sender, params, ts) ->
                 EventParser.onChatMessage(message.getString()));
 

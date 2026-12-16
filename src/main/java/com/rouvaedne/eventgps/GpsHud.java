@@ -170,7 +170,6 @@ final class GpsHud {
         double pzPlayer = client.player.getZ();
 
         String currentDim = EventParser.currentDimension(client);
-        long now = System.currentTimeMillis();
 
         GpsUi.begin(g, 0, 0);
 
@@ -225,8 +224,7 @@ final class GpsHud {
                 }
             }
 
-            String time = wp.timeLabel(now);
-            String label = wp.name + " • " + dist + "м" + (time.isEmpty() ? "" : " • " + time);
+            String label = wp.name + " • " + dist + "м";
             if (!arrow.isEmpty()) {
                 label = arrow.startsWith(" ") ? label + arrow : arrow + label;
             }

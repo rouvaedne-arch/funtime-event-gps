@@ -19,7 +19,7 @@ final class GpsScreen extends Screen {
 
     private static final String[] PRESET_LABELS = {"Метка", "Маяк", "Аирдроп", "Метеор", "Вулкан", "Мистик", "Гейзер"};
     private static final String[] PRESET_FULL = {
-            "Метка", "Маяк убийца", "Аирдроп", "Метеоритный дождь", "Вулкан", "Мистический сундук", "Гейзер"
+            "Метка", "Маяк-убийца", "Аирдроп", "Метеоритный дождь", "Вулкан", "Мистический сундук", "Гейзер"
     };
     private static final String[] PRESET_ICONS = {"pin", "beacon", "airdrop", "meteor", "volcano", "mystic", "geyser"};
 
@@ -313,7 +313,6 @@ final class GpsScreen extends Screen {
         } else {
             int start = page * ROWS_PER_PAGE;
             int end = Math.min(list.size(), start + ROWS_PER_PAGE);
-            long now = System.currentTimeMillis();
             for (int i = start; i < end; i++) {
                 GpsStore.Waypoint wp = list.get(i);
                 int ry = rowY + (i - start) * 32;
@@ -331,9 +330,7 @@ final class GpsScreen extends Screen {
                 GpsUi.text(g, coords, 254, ry + 14, GpsUi.MEDIUM, 14, GpsUi.SUB);
 
                 String distStr = distTo(wp);
-                String timeStr = wp.timeLabel(now);
-                String meta = timeStr.isEmpty() ? distStr : distStr + " • " + timeStr;
-                GpsUi.text(g, meta, 405, ry + 14, GpsUi.MEDIUM, 14, GpsUi.SILVER);
+                GpsUi.text(g, distStr, 405, ry + 14, GpsUi.MEDIUM, 14, GpsUi.SILVER);
 
                 drawBtn(g, W - 172, ry + 3, 48, 22, "Изм.",
                         isEd ? GpsUi.FIELD_FOCUS : GpsUi.FIELD,

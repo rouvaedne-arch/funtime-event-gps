@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 final class EventParser {
-    private static final long DEFAULT_EVENT_LIFETIME_MS = 15L * 60L * 1000L;
+    private static final long DEFAULT_EVENT_LIFETIME_MS = 10L * 60L * 1000L;
 
     private static final Pattern BRACKET_3D = Pattern.compile(
             "[\\[\\(]\\s*(-?\\d{1,6})\\s*[,;\\s]+(-?\\d{1,4})\\s*[,;\\s]+(-?\\d{1,6})\\s*[\\]\\)]");
@@ -25,11 +25,15 @@ final class EventParser {
     private static String pendingName = null;
     private static String pendingIcon = "pin";
     private static long pendingAtMs = 0L;
+    private static boolean handlingMessage = false;
 
     record EventType(String title, String iconKey) {}
 
     private static EventType detectEventType(String lower) {
-        if (lower.contains("маяк")) return new EventType("Маяк убийца", "beacon");
+        if (lower.contains("маяк")) {
+            if (lower.contains("загадоч")) return new EventType("Загадочный маяк", "beacon");
+            return new EventType("Маяк-убийца", "beacon");
+        }
         if (lower.contains("аирдроп") || lower.contains("аир-дроп") || lower.contains("аир дроп") || lower.contains("airdrop"))
             return new EventType("Аирдроп", "airdrop");
         if (lower.contains("метеор")) return new EventType("Метеоритный дождь", "meteor");
@@ -72,20 +76,22 @@ final class EventParser {
     }
 
     static void onChatMessage(String raw) {
-        if (!GpsStore.autoEvents || raw == null || raw.isBlank()) return;
+        if (handlingMessage || !GpsStore.autoEvents || raw == null || raw.isBlank()) return;
         String clean = raw.replaceAll("§[0-9a-fk-orx]", "").trim();
         if (clean.isEmpty()) return;
 
-        // Ignore our own "[GPS] ..." messages, otherwise they are parsed again forever
-        if (clean.startsWith("[GPS]")) return;
+        // Ignore own GPS notifications and obvious player chat lines
+        if (clean.startsWith("[GPS]") || clean.startsWith("<") || clean.startsWith("Ⓖ") || clean.startsWith("Ⓛ")) return;
 
-        // Ignore obvious player chat lines
-        if (clean.startsWith("<") || clean.startsWith("Ⓖ") || clean.startsWith("Ⓛ")) return;
-
-        // Support multi-line messages delivered in a single Component (joined by \n)
-        String[] lines = clean.split("\\r?\\n");
-        for (String line : lines) {
-            processLine(line.trim());
+        handlingMessage = true;
+        try {
+            // Support multi-line messages delivered in a single Component (joined by \n)
+            String[] lines = clean.split("\\r?\\n");
+            for (String line : lines) {
+                processLine(line.trim());
+            }
+        } finally {
+            handlingMessage = false;
         }
     }
 
@@ -135,7 +141,7 @@ final class EventParser {
             return;
         }
 
-        long durationMs = countdownMs > 0 ? countdownMs + 5L * 60_000L : DEFAULT_EVENT_LIFETIME_MS;
+        long durationMs = DEFAULT_EVENT_LIFETIME_MS;
         Minecraft client = Minecraft.getInstance();
         String dim = currentDimension(client);
         GpsStore.add(title, coords[0], coords[1], coords[2], iconKey, dim, true, durationMs);
